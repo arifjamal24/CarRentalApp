@@ -1,0 +1,148 @@
+<div class="parent">
+    <div class="container-fluid dashboard-container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h1 class="display-5 fw-bold text-dark">
+                        <i class="fa fa-car me-2"></i>Vehicle Management
+                    </h1>
+                </div>
+                <p class="text-muted">Manage your rental fleet with ease</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Vehicle List Column -->
+            <div class="col-lg-9">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h3 class="mb-0"><i class="fa fa-list me-2"></i>Vehicle List</h3>
+                        <div class="position-relative">
+                            <i
+                                class="fa fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                            <input type="text" class="form-control ps-5" placeholder="Search vehicles...">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Image</th>
+                                        <th>Brand</th>
+                                        <th>Model</th>
+                                        <th>Year</th>
+                                        <th>Color</th>
+                                        <th>Daily Rate</th>
+                                        <th>Reg No</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for(item of carList; track $index){
+                                    <tr>
+                                        <td>{{$index}}</td>
+                                        <td>{{item.carImage}}</td>
+                                        <td>{{item.brand}}</td>
+                                        <td>{{item.model}}</td>
+                                        <td>{{item.year}}</td>
+                                        <td>{{item.color}}</td>
+                                        <td>{{item.dailyRate}}</td>
+                                        <td>{{item.regNo}}</td>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <button (click)="onEdit(item)" class="btn btn-warning btn-sm">
+                                                    <i class="fa fa-pencil"></i>
+                                                </button>
+                                                <button (click) = "onDeleteCarById(item.carId)" class="btn btn-danger btn-sm">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add New Vehicle Form Column -->
+            <div class="col-lg-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="mb-0"><i class="fa fa-plus me-2"></i>Add/Update Vehicle</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="vehicleForm">
+                            <div class="car-image-preview">
+                                <i class="fa fa-car text-muted fa-2x"></i>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="brand" class="form-label fw-semibold">Brand</label>
+                                <input [(ngModel)]="newCarObj.brand" name="brand" type="text" class="form-control"
+                                    id="brand" placeholder="Enter brand">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="model" class="form-label fw-semibold">Model</label>
+                                <input [(ngModel)]="newCarObj.model" name="model" type="text" class="form-control"
+                                    id="model" placeholder="Enter model">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="year" class="form-label fw-semibold">Year</label>
+                                <input [(ngModel)]="newCarObj.year" name="year" type="number" class="form-control"
+                                    id="year" placeholder="Enter year" min="2000" max="2030">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="color" class="form-label fw-semibold">Color</label>
+                                <input [(ngModel)]="newCarObj.color" name="color" type="text" class="form-control"
+                                    id="color" placeholder="Enter color">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="dailyRate" class="form-label fw-semibold">Daily Rate ($)</label>
+                                <input [(ngModel)]="newCarObj.dailyRate" name="dailyRate" type="number"
+                                    class="form-control" id="dailyRate" placeholder="Enter daily rate" min="0"
+                                    step="0.01">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="carImage" class="form-label fw-semibold">Upload Car Image</label>
+                                <input [(ngModel)]="newCarObj.carImage" name="carImage" type="text" class="form-control"
+                                    id="carImage" accept="image/*">
+                                <div class="form-text">Supported formats: JPG, PNG, GIF</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="regNo" class="form-label fw-semibold">Registration Number</label>
+                                <input [(ngModel)]="newCarObj.regNo" name="regNo" type="text" class="form-control"
+                                    id="regNo" placeholder="Enter registration number">
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                @if(newCarObj.carId == 0){
+                                <button type="button" (click)="onSaveCar()" class="btn btn-success">
+                                    <i class="fa fa-save me-2"></i>Add Vehicle
+                                </button>
+                            } @else {
+                                <button type="button" (click)="onEditCar()" class="btn btn-warning">
+                                    <i class="fa fa-save me-2"></i>Update Vehicle
+                                </button>
+                            }
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="fa fa-refresh me-2"></i>Reset Form
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

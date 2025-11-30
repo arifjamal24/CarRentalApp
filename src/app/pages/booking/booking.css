@@ -1,0 +1,83 @@
+       .parent {
+           background-color: #f8f9fa;
+           padding-top: 20px;
+       }
+
+       .card-header-warning {
+           background-color: #ffc107;
+           color: #212529;
+       }
+
+       .booking-card {
+           margin-bottom: 15px;
+           transition: transform 0.2s;
+           height: 100%;
+       }
+
+       .booking-card:hover {
+           transform: translateY(-5px);
+           box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+       }
+
+       .form-container {
+           background-color: white;
+           border-radius: 5px;
+           padding: 20px;
+           box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+       }
+
+       .bookings-container {
+           max-height: 80vh;
+           overflow-y: auto;
+       }
+
+       .form-label {
+           font-weight: 500;
+       }
+
+       .btn-submit {
+           background-color: #ffc107;
+           border-color: #ffc107;
+           color: #212529;
+           font-weight: 500;
+       }
+
+       .btn-submit:hover {
+           background-color: #e0a800;
+           border-color: #e0a800;
+       }
+
+       .card-icon {
+           font-size: 1.2rem;
+           margin-right: 8px;
+       }
+
+       .form-icon {
+           position: absolute;
+           left: 15px;
+           top: 38px;
+           color: #6c757d;
+       }
+
+       .input-with-icon {
+           padding-left: 40px;
+       }
+
+       .booking-icon {
+           font-size: 0.9rem;
+           margin-right: 5px;
+           width: 16px;
+           text-align: center;
+       }
+
+       .card-title {
+           white-space: nowrap;
+           overflow: hidden;
+           text-overflow: ellipsis;
+           margin-bottom: 8px;
+       }
+
+       .booking-details {
+           font-size: 0.8rem;
+           line-height: 1.3;
+       }

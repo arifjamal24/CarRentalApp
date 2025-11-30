@@ -1,0 +1,136 @@
+<div class="parent">
+    <div class="container">
+        <h1 class="text-center mb-4"><i class="fa fa-car text-warning"></i> Car Booking System</h1>
+
+        <div class="row">
+            <!-- Bookings List - col-4 (Now on the left) -->
+            <div class="col-lg-8 mb-4">
+                <div class="card">
+                    <div class="card-header card-header-warning">
+                        <h4 class="mb-0"><i class="fa fa-list-alt card-icon"></i> Recent Bookings</h4>
+                    </div>
+                    <div class="card-body bookings-container p-2">
+                        <div class="row g-2">
+                            <!-- Booking Card 1 -->
+                            @for(item of bookingList; track $index){
+                            <div class="col-3">
+                                <div class="card booking-card">
+                                    <div class="card-body p-2">
+                                        <h6 class="card-title"><i class="fa fa-user text-primary booking-icon"></i> {{item.customerName}}</h6>
+                                        <p class="card-text mb-1 booking-details"><small><i
+                                                    class="fa fa-id-badge text-secondary booking-icon"></i> {{item.bookingId}}</small>
+                                        </p>
+                                        <p class="card-text mb-1 booking-details"><small><i
+                                                    class="fa fa-car text-secondary booking-icon"></i> {{item.model}}</small></p>
+                                        <p class="card-text mb-1 booking-details"><small><i
+                                                    class="fa fa-calendar text-secondary booking-icon"></i> {{item.bookingDate | date:"dd-MM-yyyy 'at' hh:mm a"}}
+                                                </small></p>
+                                        <p class="card-text mb-0 booking-details"><small><i
+                                                    class="fa fa-money text-secondary booking-icon"></i> {{item.totalBillAmount}}</small>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Form - col-8 (Now on the right) -->
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header card-header-warning">
+                        <h4 class="mb-0"><i class="fa fa-pencil-square-o card-icon"></i> Book a Car</h4>
+                    </div>
+                    <div class="card-body">
+                        <form class="form-container" [formGroup]="bookingForm">
+                            <div class="row mb-3">
+                                <div class="col-12 position-relative">
+                                    <label for="customerName" class="form-label">Customer Name</label>
+                                    <i class="fa fa-user form-icon"></i>
+                                    <input type="text" formControlName="customerName"
+                                        class="form-control input-with-icon" id="customerName"
+                                        placeholder="Enter full name">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-12 position-relative">
+                                    <label for="customerCity" class="form-label">Customer City</label>
+                                    <i class="fa fa-map-marker form-icon"></i>
+                                    <input type="text" formControlName="customerCity"
+                                        class="form-control input-with-icon" id="customerCity" placeholder="Enter city">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-12 position-relative">
+                                    <label for="mobileNo" class="form-label">Mobile Number</label>
+                                    <i class="fa fa-phone form-icon"></i>
+                                    <input type="tel" formControlName="mobileNo" class="form-control input-with-icon"
+                                        id="mobileNo" placeholder="Enter mobile number">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-12 position-relative">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <i class="fa fa-envelope-o form-icon"></i>
+                                    <input type="email" formControlName="email" class="form-control input-with-icon"
+                                        id="email" placeholder="Enter email">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-12 position-relative">
+                                    <label for="carId" class="form-label">Car ID</label>
+                                    <i class="fa fa-car form-icon"></i>
+                                    <select formControlName="carId" class="form-select input-with-icon" id="carId">
+                                        @for (item of carList; track $index) {
+                                        <option [value]="item.carId">{{item.regNo}}</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-12 position-relative">
+                                    <label for="bookingDate" class="form-label">Booking Date</label>
+                                    <i class="fa fa-calendar form-icon"></i>
+                                    <input type="datetime-local" formControlName="bookingDate"
+                                        class="form-control input-with-icon" id="bookingDate">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-12 position-relative">
+                                    <label for="discount" class="form-label">Discount (%)</label>
+                                    <i class="fa fa-percent form-icon"></i>
+                                    <input type="number" formControlName="discount" class="form-control input-with-icon"
+                                        id="discount" placeholder="Enter discount">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-12 position-relative">
+                                    <label for="totalBillAmount" class="form-label">Total Bill Amount</label>
+                                    <i class="fa fa-money form-icon"></i>
+                                    <input type="number" formControlName="totalBillAmount"
+                                        class="form-control input-with-icon" id="totalBillAmount"
+                                        placeholder="Enter total amount">
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="button" (click)="onSave()" class="btn btn-submit"><i
+                                        class="fa fa-check-circle"></i> Submit
+                                    Booking</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

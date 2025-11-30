@@ -1,0 +1,34 @@
+<div class="parent">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fa fa-user-secret"></i>
+                </div>
+                <h2>Admin Portal</h2>
+                <p>Sign in to access your dashboard</p>
+            </div>
+            <form>
+                <div class="form-group">
+                    <input [(ngModel)] = 'loginobj.username' name = "userName" type="text" class="form-control" id="username" placeholder="Username" required>
+                    <i class="fa fa-user input-icon"></i>
+                </div>
+                <div class="form-group">
+                    <input [(ngModel)] = 'loginobj.password' name = "password" type="password" class="form-control" id="password" placeholder="Password" required>
+                    <i class="fa fa-lock input-icon"></i>
+                </div>
+                <div class="form-group form-check">
+                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                </div>
+                <button type="button" (click) = "onLogin()" class="btn btn-login">Sign In</button>
+                <div class="forgot-password">
+                    <a href="#">Forgot your password?</a>
+                </div>
+            </form>
+            <div class="login-footer">
+                <p>&copy; 2023 Admin System. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</div>
